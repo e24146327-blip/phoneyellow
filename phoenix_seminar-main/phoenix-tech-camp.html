@@ -332,6 +332,7 @@
         }
 
         .gallery-carousel {
+            position: relative;
             max-width: 800px;
             margin-inline: auto;
         }
@@ -346,15 +347,12 @@
             box-shadow: 0 12px 30px rgba(15, 56, 113, 0.18);
         }
 
-        .gallery-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 16px;
-        }
-
         .gallery-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: grid;
+            place-items: center;
             width: 44px;
             height: 44px;
             border: 1px solid #e2e8f0;
@@ -365,6 +363,14 @@
             cursor: pointer;
         }
 
+        #gallery-prev {
+            left: 12px;
+        }
+
+        #gallery-next {
+            right: 12px;
+        }
+
         .gallery-button:hover {
             background: var(--brand-wash);
             border-color: var(--brand-teal);
@@ -373,12 +379,6 @@
         .gallery-button:focus-visible {
             outline: 2px solid var(--brand-teal);
             outline-offset: 3px;
-        }
-
-        .gallery-count {
-            min-width: 6ch;
-            text-align: center;
-            font-variant-numeric: tabular-nums;
         }
 
         .team-grid {
@@ -1129,10 +1129,10 @@
             <ul class="nav-links">
                 <li><a href="#home" class="nav-link active">首頁</a></li>
                 <li><a href="#about" class="nav-link">關於研習營</a></li>
-                <li><a href="#gallery" class="nav-link">去年花絮</a></li>
                 <li><a href="#schedule" class="nav-link">活動資訊</a></li>
                 <li><a href="#courses" class="nav-link">課程介紹</a></li>
                 <li><a href="#registration" class="nav-link">報名專區</a></li>
+                <li><a href="#gallery" class="nav-link">研習營相片</a></li>
             </ul>
         </div>
     </nav>
@@ -1218,18 +1218,6 @@
                 </div>
             </div>
         -->
-    </section>
-
-    <section id="gallery" aria-labelledby="gallery-title">
-        <h2 id="gallery-title" class="section-title">去年研習營花絮</h2>
-        <div class="gallery-carousel">
-            <img id="gallery-photo" class="gallery-photo" src="pic/lastyear/LINE_ALBUM_2026128_261208_4.jpg" alt="去年研習營活動照片，第 1 張" loading="lazy">
-            <div class="gallery-controls" role="group" aria-label="切換活動照片">
-                <button type="button" id="gallery-prev" class="gallery-button" aria-label="上一張照片" aria-controls="gallery-photo">←</button>
-                <span id="gallery-count" class="gallery-count" role="status">1 / 11</span>
-                <button type="button" id="gallery-next" class="gallery-button" aria-label="下一張照片" aria-controls="gallery-photo">→</button>
-            </div>
-        </div>
     </section>
 
         <!-- 活動資訊頁面 -->
@@ -1390,6 +1378,15 @@
         </div>
     </section>
 
+    <section id="gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="section-title">研習營相片</h2>
+        <div class="gallery-carousel">
+            <button type="button" id="gallery-prev" class="gallery-button" aria-label="上一張照片" aria-controls="gallery-photo">←</button>
+            <img id="gallery-photo" class="gallery-photo" src="pic/lastyear/LINE_ALBUM_2026128_261208_4.jpg" alt="去年研習營活動照片，第 1 張" loading="lazy">
+            <button type="button" id="gallery-next" class="gallery-button" aria-label="下一張照片" aria-controls="gallery-photo">→</button>
+        </div>
+    </section>
+
     <!-- 頁尾 -->
     <footer>
         <div class="footer-content">
@@ -1509,7 +1506,6 @@
         }
 
         const galleryPhoto = document.getElementById('gallery-photo');
-        const galleryCount = document.getElementById('gallery-count');
         const galleryPhotos = [
             galleryPhoto.getAttribute('src'),
             'pic/lastyear/LINE_ALBUM_20261208_261208_6.jpg',
@@ -1532,7 +1528,6 @@
 
             galleryPhoto.src = galleryPhotos[galleryIndex];
             galleryPhoto.alt = `去年研習營活動照片，第 ${position} 張`;
-            galleryCount.textContent = `${position} / ${total}`;
         }
 
         document.getElementById('gallery-prev').addEventListener('click', () => changeGalleryPhoto(-1));
