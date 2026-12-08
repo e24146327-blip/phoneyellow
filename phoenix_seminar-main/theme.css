@@ -1,0 +1,11 @@
+:root {
+    --brand-navy: #0f3871;
+    --brand-blue: #165da1;
+    --brand-teal: #086c70;
+    --brand-mint: #4ab39f;
+    --brand-ice: #e6fbff;
+    --brand-wash: #ebf7f8;
+    --brand-gradient: linear-gradient(135deg, var(--brand-navy), var(--brand-blue) 55%, var(--brand-teal));
+    --brand-accent-gradient: linear-gradient(90deg, var(--brand-blue), var(--brand-mint));
+    --brand-text-glow: 0 0 12px rgb(131 204 197 / 0.42);
+}
