@@ -809,7 +809,7 @@
             margin-bottom: 12px;
         }
 
-        /* 實驗室清單樣式 */
+        /* 公佈欄與實驗室清單 */
         .announcement-content {
             max-width: 900px;
             margin: 0 auto;
@@ -830,14 +830,17 @@
             flex-direction: column;
             gap: 12px;
             margin-bottom: 20px;
+            list-style: none;
         }
 
         .announcement-row {
             display: grid;
-            grid-template-columns: auto 1fr auto;
+            grid-template-columns: minmax(0, 1fr) auto;
             gap: 14px;
             align-items: center;
             padding: 12px 14px;
+            text-align: left;
+            text-decoration: none;
             background: white;
             border: 1px solid #e5e7eb;
             border-radius: 12px;
@@ -864,25 +867,28 @@
             font-size: 18px;
         }
 
+        #announcements,
         #video {
             scroll-margin-top: 72px;
         }
 
-        .lab-list {
-            margin-bottom: 0;
+        #announcements .announcement-content {
+            padding: 0;
         }
 
-        .lab-list .announcement-row {
-            grid-template-columns: minmax(0, 1fr) auto;
-            text-align: left;
-            text-decoration: none;
-        }
-
-        .lab-summary {
+        .announcement-summary {
             display: block;
             margin-top: 4px;
             color: #4a5568;
             font-size: 16px;
+        }
+
+        .announcement-archive {
+            color: var(--brand-blue);
+        }
+
+        .lab-list {
+            margin-bottom: 0;
         }
 
         .lab-video {
@@ -920,7 +926,7 @@
             font-size: 24px;
         }
 
-        .lab-list .announcement-row:focus-visible,
+        .announcement-row:focus-visible,
         .lab-video:focus-visible {
             outline: 2px solid var(--brand-teal);
             outline-offset: 3px;
@@ -1125,7 +1131,7 @@
         }
 
         /* 響應式設計 */
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .nav-container {
                 position: relative;
                 gap: 12px;
@@ -1157,7 +1163,9 @@
             .nav-links li {
                 text-align: left;
             }
+        }
 
+        @media (max-width: 768px) {
             .hero h1 {
                 font-size: 36px;
             }
@@ -1205,6 +1213,7 @@
             </button>
             <ul class="nav-links">
                 <li><a href="#home" class="nav-link active">首頁</a></li>
+                <li><a href="#announcements" class="nav-link">公佈欄</a></li>
                 <li><a href="#about" class="nav-link">關於研習營</a></li>
                 <li><a href="#schedule" class="nav-link">活動資訊</a></li>
                 <li><a href="#courses" class="nav-link">課程介紹</a></li>
@@ -1247,6 +1256,53 @@
                         <img src="mainPage.jpg" alt="鳳凰科技教師研習營合照" class="home-info-visual" width="1062" height="700">
                     </div>
                 </div>
+    </section>
+
+    <section id="announcements" aria-labelledby="announcements-title">
+        <h2 id="announcements-title" class="section-title">活動公佈欄</h2>
+        <div class="announcement-content">
+            <div class="announcement-cta">
+                <ul class="announcement-stack">
+                    <li>
+                        <a href="#registration" class="announcement-row">
+                            <span>
+                                <span class="announcement-title">2027 年教師研習營報名</span>
+                                <span class="announcement-summary">報名至 <time datetime="2026-12-25">2026 年 12 月 25 日（五）</time>，預計招收 30 名。</span>
+                            </span>
+                            <span class="announcement-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#schedule" class="announcement-row">
+                            <span>
+                                <span class="announcement-title">2027 年研習營活動日期</span>
+                                <span class="announcement-summary">1 月 28 日（四）至 1 月 29 日（五），第一天 10:30 起在成大自強校區電機系館報到。</span>
+                            </span>
+                            <span class="announcement-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="announcement-1.html" class="announcement-row">
+                            <span>
+                                <span class="announcement-title">2026 年研習營入選人員名單</span>
+                                <span class="announcement-summary">歷年公告，於 <time datetime="2026-01-10">2026 年 1 月 10 日</time>更新。</span>
+                            </span>
+                            <span class="announcement-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="announcement-3.html" class="announcement-row">
+                            <span>
+                                <span class="announcement-title">2026 年研習營報名截止提醒</span>
+                                <span class="announcement-summary">歷年公告，報名已於 <time datetime="2025-12-31">2025 年 12 月 31 日</time>截止。</span>
+                            </span>
+                            <span class="announcement-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                </ul>
+                <a href="announcements.html" class="announcement-archive">查看公佈欄專頁</a>
+            </div>
+        </div>
     </section>
 
     <!-- 關於研習營頁面 -->
@@ -1430,42 +1486,42 @@
                     <a class="announcement-row" href="labs/ai-robots.html">
                         <span>
                             <span class="announcement-title">先進智慧型機器人與系統實驗室</span>
-                            <span class="lab-summary">看雙足機器人如何維持平衡，以及服務機器人如何感知環境與抓取物品。</span>
+                            <span class="announcement-summary">看雙足機器人如何維持平衡，以及服務機器人如何感知環境與抓取物品。</span>
                         </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/advanced-materials.html">
                         <span>
                             <span class="announcement-title">先進材料研究實驗室</span>
-                            <span class="lab-summary">從太陽能和光偵測器，認識材料的特性如何影響元件的設計與應用。</span>
+                            <span class="announcement-summary">從太陽能和光偵測器，認識材料的特性如何影響元件的設計與應用。</span>
                         </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/cats.html">
                         <span>
                             <span class="announcement-title">創新微機電超音波元件與超音波系統實驗室</span>
-                            <span class="lab-summary">探索微型超音波元件如何用於影像、環境量測和智慧養殖。</span>
+                            <span class="announcement-summary">探索微型超音波元件如何用於影像、環境量測和智慧養殖。</span>
                         </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/msoc.html">
                         <span>
                             <span class="announcement-title">多媒體單晶片系統實驗室</span>
-                            <span class="lab-summary">看看影像分析與人工智慧的演算法，如何配合晶片設計在電子系統上運作。</span>
+                            <span class="announcement-summary">看看影像分析與人工智慧的演算法，如何配合晶片設計在電子系統上運作。</span>
                         </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/nsda.html">
                         <span>
                             <span class="announcement-title">網路系統設計與分析實驗室</span>
-                            <span class="lab-summary">從智慧裝置和車輛通訊，思考如何讓裝置之間的資料傳輸維持穩定與安全。</span>
+                            <span class="announcement-summary">從智慧裝置和車輛通訊，思考如何讓裝置之間的資料傳輸維持穩定與安全。</span>
                         </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/electrical-machine-and-drive.html">
                         <span>
                             <span class="announcement-title">電機與驅動系統實驗室</span>
-                            <span class="lab-summary">以電動車和電動輔助自行車為例，了解馬達設計、電力電子與控制如何配合。</span>
+                            <span class="announcement-summary">以電動車和電動輔助自行車為例，了解馬達設計、電力電子與控制如何配合。</span>
                         </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
@@ -1528,13 +1584,13 @@
             <div class="footer-section">
                 <h3>快速連結</h3>
                 <ul>
+                    <li><a href="#announcements">活動公佈欄</a></li>
                     <li><a href="#about">關於我們</a></li>
                     <li><a href="#schedule">活動資訊</a></li>
                     <li><a href="#courses">課程介紹</a></li>
                     <li><a href="#video">實驗室開箱</a></li>
                     <li><a href="#registration">立即報名</a></li>
                     <li><a href="#gallery">研習營相片</a></li>
-                    <li><a href="announcements.html">活動公佈欄</a></li>
                 </ul>
             </div>
         </div>
@@ -1611,6 +1667,7 @@
         const navLinksList = document.querySelector('.nav-links');
 
         if (navToggle && navLinksList) {
+            const compactNav = window.matchMedia('(max-width: 900px)');
             const closeMobileMenu = () => {
                 navLinksList.classList.remove('open');
                 navToggle.classList.remove('active');
@@ -1625,14 +1682,14 @@
 
             navLinksList.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', () => {
-                    if (window.innerWidth <= 768) {
+                    if (compactNav.matches) {
                         closeMobileMenu();
                     }
                 });
             });
 
-            window.addEventListener('resize', () => {
-                if (window.innerWidth > 768) {
+            compactNav.addEventListener('change', () => {
+                if (!compactNav.matches) {
                     closeMobileMenu();
                 }
             });
