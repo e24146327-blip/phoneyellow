@@ -258,6 +258,44 @@
             display: block;
         }
 
+        .home-intro {
+            max-width: 760px;
+            margin: 24px auto;
+            padding-inline: 16px;
+            text-align: center;
+        }
+
+        .home-intro h1 {
+            margin-bottom: 12px;
+            color: var(--brand-navy);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            line-height: 1.3;
+        }
+
+        .home-intro p {
+            color: #4a5568;
+        }
+
+        .home-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px 20px;
+            margin-top: 18px;
+        }
+
+        .home-actions a {
+            color: var(--brand-blue);
+            font-weight: 700;
+        }
+
+        .home-actions .cta-button {
+            padding: 12px 24px;
+            background: var(--brand-navy);
+            color: white;
+        }
+
         .section-title {
             text-align: center;
             font-size: var(--font-size-h2);
@@ -289,6 +327,10 @@
             margin-bottom: 8px;
             color: var(--brand-navy);
             font-size: var(--font-size-h4);
+        }
+
+        .about-origin p + p {
+            margin-top: 8px;
         }
 
         .about-origin a {
@@ -576,6 +618,19 @@
             transition: all 0.3s;
         }
 
+        .schedule-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+            gap: 16px;
+        }
+
+        .schedule-highlights time {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--brand-blue);
+            font-size: 16px;
+        }
+
         .schedule-grid {
             display: flex;
             flex-direction: column;
@@ -689,15 +744,30 @@
         }
 
         .section-intro {
-            max-width: 1000px;
-            margin: 20px auto 50px;
-            text-align: left;
+            max-width: 800px;
+            margin: 0 auto 24px;
+            text-align: center;
             color: #4a5568;
-            padding: 0 10px;
+        }
+
+        .reg-details {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .reg-details > div {
+            display: grid;
+            grid-template-columns: 5em minmax(0, 1fr);
+            gap: 8px;
+        }
+
+        .reg-details dt {
+            color: var(--brand-navy);
+            font-weight: 700;
         }
 
         .reg-note {
-            text-align: center;
             color: #4a5568;
             margin-bottom: 20px;
         }
@@ -808,6 +878,13 @@
             text-decoration: none;
         }
 
+        .lab-summary {
+            display: block;
+            margin-top: 4px;
+            color: #4a5568;
+            font-size: 16px;
+        }
+
         .lab-video {
             display: grid;
             place-items: center;
@@ -905,9 +982,9 @@
 
         .registration-form {
             max-width: 800px;
-            margin: 50px auto;
+            margin: 0 auto;
             background: white;
-            padding: 50px;
+            padding: clamp(18px, 5vw, 50px);
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
         }
@@ -1140,6 +1217,14 @@
     <!-- 首頁 -->
     <section id="home">
                 <img src="Title.png" alt="鳳凰科技研習營" class="hero-title-img">
+                <div class="home-intro">
+                    <h1>把成大的電資研究帶回高中課堂</h1>
+                    <p>走進成大實驗室、親手組裝藍牙音響，再和各校老師交流。用兩天把平常在課堂上難以示範的科技，變成學生可以觀察、提問和動手試的題目。</p>
+                    <div class="home-actions">
+                        <a class="cta-button" href="#registration">教師報名</a>
+                        <a href="#schedule">查看兩天行程</a>
+                    </div>
+                </div>
                 <div class="info-grid home-info">
                     <div class="info-card compact-info-card">
                         <div class="compact-info-details">
@@ -1169,7 +1254,8 @@
             <h2 class="section-title">關於研習營</h2>
             <div class="about-origin">
                 <h3>活動緣起</h3>
-                <p><a href="activity-origin.html">走進這場研習營的誕生故事與目標</a></p>
+                <p>成大自 2004 年起推動鳳凰科技研習營，邀請中學教師近距離認識大學的科技研究，再把這些經驗帶回各自的教室。「鳳凰」取自成大的校花鳳凰花。</p>
+                <p><a href="activity-origin.html">閱讀研習營的由來與歷年發展</a></p>
             </div>
             <div class="about-content">
                 <div class="about-text">
@@ -1177,15 +1263,15 @@
                     <p>Phoenix Tech Camp 以「認識成大電資、帶走教學靈感、連結資源網絡」為核心。兩天行程安排系所介紹、招生與科技講座，以及系所導覽與實驗室參觀。</p>
                     <p>教師可在手作藍牙音響課程中動手實作，並在第二天的午餐交流座談分享教學經驗。</p>
                     
-                    <p><strong>三大亮點：體驗成大 × 精煉課程 × 建立夥伴關係</strong></p>
+                    <p>歡迎帶著一個教學現場的問題來，例如「怎麼讓學生理解電路和程式如何一起工作？」參訪時找一個能說明它的案例，座談時也可以聽聽其他老師會怎麼教。</p>
                 </div>
                 <div class="about-text">
                     <h3>參與研習營你將獲得</h3>
                     <ul>
-                        <li>掌握成大電資院系的招生方向與師資資源，回校即可回應學生升學提問。</li>
-                        <li>從手作藍牙音響的實作經驗發想可帶回課堂的活動。</li>
-                        <li>觀摩大學如何整合課程、生活與行政支援，作為規畫校內研習營的參考。</li>
-                        <li>與成大師長與各校教師面對面交流，建立長期合作與參訪管道。</li>
+                        <li>用系所介紹和招生講座的案例，回答學生對大學電資科系的疑問。</li>
+                        <li>記下藍牙音響的組裝和測試過程，回校改編成實作活動。</li>
+                        <li>觀察講座、實作與參訪如何串連，作為規劃校內研習的參考。</li>
+                        <li>和成大師長及各校教師討論教材來源、參訪需求或可共同發展的探究題目。</li>
                     </ul>
                 </div>
             </div>
@@ -1223,14 +1309,24 @@
         <!-- 活動資訊頁面 -->
     <section id="schedule">
             <h2 class="section-title">活動資訊</h2>
+            <div class="schedule-highlights">
+                <div class="schedule-card">
+                    <h3><time datetime="2027-01-28">1 月 28 日（四）</time>動手做藍牙音響</h3>
+                    <p>10:30–11:00 在電機系館報到。上午有系所介紹，午餐後接著是科技講座，14:00–17:00 留給藍牙音響實作。晚間在台南遠東香格里拉用餐交流。</p>
+                </div>
+                <div class="schedule-card">
+                    <h3><time datetime="2027-01-29">1 月 29 日（五）</time>走進成大實驗室</h3>
+                    <p>上午先聽招生與科技講座，11:00–12:00 參加系所導覽與實驗室參觀。午餐時和老師們交換觀察與教學想法，13:30 結束。</p>
+                </div>
+            </div>
             <div class="schedule-grid">
                 <div class="schedule-visual">
                     <img src="schedule.png" alt="2027 年鳳凰科技教師研習營活動日程表">
                 </div>
                 <div class="schedule-card">
                     <h3>活動地點與交通</h3>
-                    <p>1 月 28 日在國立成功大學自強校區電機系館報到，地址為台南市東區大學路 1 號。住宿教師於當天下午前往太子文旅辦理入住，晚宴在台南遠東香格里拉舉行。</p>
-                    <p>1 月 29 日上午 08:30 在太子文旅 1 樓廣場集合，步行至電機系館。</p>
+                    <p>第一天在國立成功大學自強校區電機系館報到，地址為台南市東區大學路 1 號。住宿教師於 17:00–17:30 前往太子文旅辦理入住。</p>
+                    <p>第二天 08:30 在太子文旅 1 樓廣場集合後步行至系館，行李可先寄放在飯店大廳。</p>
                     <div class="map-container">
                         <iframe
                             title="國立成功大學電機系館地圖"
@@ -1250,7 +1346,7 @@
     <section id="courses">
             <h2 class="section-title">高中教師研習營課程</h2>
             <p class="section-intro">
-                兩天的研習結合系所介紹、科技講座、手作藍牙音響、實驗室參觀與教師交流，讓高中教師了解成大電資領域並累積教學素材。
+                從學生常問的「電機系都在做什麼？」出發，認識成大的研究與學習方向。下方也整理了能延伸成升學輔導、實作或教師共備的例子。
             </p>
 
             <div class="course-section">
@@ -1269,8 +1365,8 @@
                     <div class="detail-card">
                         <h4>教師收穫</h4>
                         <ul>
-                            <li>掌握成大電機、資訊的最新研究重點與資源布局</li>
-                            <li>回校即可協助學生規畫跨系所學習與申請策略</li>
+                            <li>從系所與實驗室的例子，說明感測、晶片、網路和控制如何一起解決問題。</li>
+                            <li>請學生選一項感興趣的科技，例如機器人，畫出它如何感測和移動，再討論這些功能各需要哪些學科知識。</li>
                         </ul>
                     </div>
                 </div>
@@ -1292,8 +1388,8 @@
                     <div class="detail-card">
                         <h4>教師收穫</h4>
                         <ul>
-                            <li>從音響實作發想可帶回課堂的活動</li>
-                            <li>將科技講座中的案例延伸為課堂討論素材</li>
+                            <li>用藍牙音響當例子，引導學生追蹤聲音如何從手機傳到喇叭，再畫出訊號傳遞的流程。</li>
+                            <li>讓學生用同一段音樂比較音響擺在桌面和牆角時的聽感，記錄現象並討論差異。</li>
                         </ul>
                     </div>
                 </div>
@@ -1302,7 +1398,7 @@
             <div class="course-section">
                 <div class="course-header">
                     <h3>參、拓展教育社群</h3>
-                    <p>多段交流與休息時段，刻意設計成教師交流與資源對接場域，建立長期互助的教育夥伴網絡。</p>
+                    <p>在午餐、晚宴和座談時交換各校做法。可以帶一個正想開設的探究主題，向其他老師請教他們怎麼選材料、安排實作時間或評量學生的成果。</p>
                 </div>
                 <div class="course-details">
                     <div class="detail-card">
@@ -1316,8 +1412,8 @@
                     <div class="detail-card">
                         <h4>教師收穫</h4>
                         <ul>
-                            <li>與成大師長及各校教師建立持續合作的管道</li>
-                            <li>共創招生宣講與課程連結素材，擴大影響力</li>
+                            <li>和不同科目的老師討論如何共備，例如讓物理課探究聲音，再讓科技課延伸到裝置設計。</li>
+                            <li>把交流中遇到的資源或做法記下來，回校後可作為班級活動、科展或社團的參考。</li>
                         </ul>
                     </div>
                 </div>
@@ -1327,31 +1423,50 @@
     <!-- 實驗室開箱 -->
     <section id="video">
         <h2 class="section-title">實驗室開箱</h2>
+        <p class="section-intro">機器人怎麼站穩？聲波怎麼用來量測？從六間實驗室的研究案例認識成大電機，也可以先看開箱影片，再選一個感興趣的主題深入探索。</p>
         <div class="announcement-content">
             <div class="announcement-cta">
                 <div class="announcement-stack lab-list">
                     <a class="announcement-row" href="labs/ai-robots.html">
-                        <span class="announcement-title">先進智慧型機器人與系統實驗室</span>
+                        <span>
+                            <span class="announcement-title">先進智慧型機器人與系統實驗室</span>
+                            <span class="lab-summary">看雙足機器人如何維持平衡，以及服務機器人如何感知環境與抓取物品。</span>
+                        </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/advanced-materials.html">
-                        <span class="announcement-title">先進材料研究實驗室</span>
+                        <span>
+                            <span class="announcement-title">先進材料研究實驗室</span>
+                            <span class="lab-summary">從太陽能和光偵測器，認識材料的特性如何影響元件的設計與應用。</span>
+                        </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/cats.html">
-                        <span class="announcement-title">創新微機電超音波元件與超音波系統實驗室</span>
+                        <span>
+                            <span class="announcement-title">創新微機電超音波元件與超音波系統實驗室</span>
+                            <span class="lab-summary">探索微型超音波元件如何用於影像、環境量測和智慧養殖。</span>
+                        </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/msoc.html">
-                        <span class="announcement-title">多媒體單晶片系統實驗室</span>
+                        <span>
+                            <span class="announcement-title">多媒體單晶片系統實驗室</span>
+                            <span class="lab-summary">看看影像分析與人工智慧的演算法，如何配合晶片設計在電子系統上運作。</span>
+                        </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/nsda.html">
-                        <span class="announcement-title">網路系統設計與分析實驗室</span>
+                        <span>
+                            <span class="announcement-title">網路系統設計與分析實驗室</span>
+                            <span class="lab-summary">從智慧裝置和車輛通訊，思考如何讓裝置之間的資料傳輸維持穩定與安全。</span>
+                        </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                     <a class="announcement-row" href="labs/electrical-machine-and-drive.html">
-                        <span class="announcement-title">電機與驅動系統實驗室</span>
+                        <span>
+                            <span class="announcement-title">電機與驅動系統實驗室</span>
+                            <span class="lab-summary">以電動車和電動輔助自行車為例，了解馬達設計、電力電子與控制如何配合。</span>
+                        </span>
                         <span class="announcement-arrow" aria-hidden="true">→</span>
                     </a>
                 </div>
@@ -1369,9 +1484,24 @@
             
             <div class="registration-form">
                 <h3 class="form-heading">教師線上報名表（Google 表單）</h3>
-                <p class="reg-note">請使用 Google 帳號登入後填寫表單，以確保資料傳送與錄取通知順利。</p>
+                <dl class="reg-details">
+                    <div>
+                        <dt>報名對象</dt>
+                        <dd>全國公私立高中教師及輔導室老師</dd>
+                    </div>
+                    <div>
+                        <dt>截止日期</dt>
+                        <dd><time datetime="2026-12-25">2026 年 12 月 25 日（五）</time></dd>
+                    </div>
+                    <div>
+                        <dt>費用與名額</dt>
+                        <dd>全程免費，預計招收 30 名</dd>
+                    </div>
+                </dl>
+                <p class="reg-note">填表前可先準備任教學校、科目和常用信箱，並想好想了解的電機領域、餐飲與住宿需求。開車前往的老師可準備車號，以便辦理臨時停車證。</p>
+                <p class="reg-note">送出後，系統會把表單副本寄到你填寫的信箱。錄取結果將由主辦單位另外寄信通知。</p>
                 <p class="text-center">
-                    <a href="https://forms.gle/f7o3BbNQ1LprUnvy7" target="_blank" class="cta-button">開啟 Google 報名表單</a>
+                    <a href="https://forms.gle/f7o3BbNQ1LprUnvy7" target="_blank" rel="noopener" class="cta-button">開啟 2027 年報名表</a>
                 </p>
             </div>
 
@@ -1380,6 +1510,7 @@
 
     <section id="gallery" aria-labelledby="gallery-title">
         <h2 id="gallery-title" class="section-title">研習營相片</h2>
+        <p class="section-intro">回到往年研習現場，看看老師們聽講、在工作桌前組裝作品，以及用餐時交流的片刻。點相片兩側的箭頭就能翻看。</p>
         <div class="gallery-carousel">
             <button type="button" id="gallery-prev" class="gallery-button" aria-label="上一張照片" aria-controls="gallery-photo">←</button>
             <img id="gallery-photo" class="gallery-photo" src="pic/lastyear/LINE_ALBUM_2026128_261208_4.jpg" alt="去年研習營活動照片，第 1 張" loading="lazy">
@@ -1392,7 +1523,7 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>🔥 鳳凰科技研習營</h3>
-                <p class="footer-lead">點燃科技夢想，展翅高飛</p>
+                <p class="footer-lead">國立成功大學電機工程學系與成電文教基金會邀請高中教師走進成大、動手實作，交流電資科技在課堂上的用法。</p>
             </div>
             <div class="footer-section">
                 <h3>快速連結</h3>
@@ -1402,6 +1533,8 @@
                     <li><a href="#video">實驗室開箱</a></li>
                     <li><a href="#schedule">活動資訊</a></li>
                     <li><a href="#registration">立即報名</a></li>
+                    <li><a href="#gallery">研習營相片</a></li>
+                    <li><a href="announcements.html">活動公佈欄</a></li>
                 </ul>
             </div>
         </div>
