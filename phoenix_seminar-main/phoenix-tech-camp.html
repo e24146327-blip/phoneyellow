@@ -874,43 +874,30 @@
             font-size: 16px;
         }
 
-        .lab-video {
+        #video .announcement-content {
             display: grid;
-            place-items: center;
-            width: min(100%, 560px);
-            aspect-ratio: 16 / 9;
-            margin: 20px auto;
-            border-radius: 10px;
-            overflow: hidden;
-            background: #1f2937;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            text-decoration: none;
+            gap: 24px;
+            padding: 0;
         }
 
-        .lab-video img,
-        .lab-video-play {
-            grid-area: 1 / 1;
+        #video .announcement-cta {
+            scroll-margin-top: 72px;
+            padding: clamp(12px, 3vw, 24px);
         }
 
-        .lab-video img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        #video h3 {
+            text-align: left;
+            color: var(--brand-navy);
+            font-size: 22px;
+            margin-bottom: 14px;
         }
 
-        .lab-video-play {
-            display: grid;
-            place-items: center;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.7);
-            color: white;
-            font-size: 24px;
+        #video .section-intro a {
+            color: var(--brand-teal);
+            text-underline-offset: 4px;
         }
 
-        .announcement-row:focus-visible,
-        .lab-video:focus-visible {
+        .announcement-row:focus-visible {
             outline: 2px solid var(--brand-teal);
             outline-offset: 3px;
         }
@@ -1479,9 +1466,10 @@
     <!-- 實驗室開箱 -->
     <section id="video">
         <h2 class="section-title">實驗室開箱</h2>
-        <p class="section-intro">機器人怎麼站穩？聲波怎麼用來量測？從六間實驗室的研究案例認識成大電機，也可以先看開箱影片，再選一個感興趣的主題深入探索。</p>
+        <p class="section-intro">機器人怎麼站穩？聲波怎麼用來量測？閱讀六間實驗室的<a href="#lab-articles">書面介紹</a>，或看兩支<a href="#lab-videos">開箱影片</a>，認識成大電機的研究。</p>
         <div class="announcement-content">
-            <div class="announcement-cta">
+            <div class="announcement-cta" id="lab-articles">
+                <h3>書面介紹</h3>
                 <div class="announcement-stack">
                     <a class="announcement-row" href="labs/ai-robots.html">
                         <span>
@@ -1527,11 +1515,26 @@
                     </a>
                 </div>
             </div>
+            <div class="announcement-cta" id="lab-videos">
+                <h3>開箱影片</h3>
+                <div class="announcement-stack">
+                    <a class="announcement-row" href="https://youtu.be/5AFahTTrSOg" target="_blank" rel="noopener noreferrer">
+                        <span>
+                            <span class="announcement-title">先進智慧型系統實驗室</span>
+                            <span class="announcement-summary">YouTube 影片（另開分頁）</span>
+                        </span>
+                        <span class="announcement-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="announcement-row" href="https://www.youtube.com/watch?v=hucy34TVka4" target="_blank" rel="noopener noreferrer">
+                        <span>
+                            <span class="announcement-title">通訊技術實驗室</span>
+                            <span class="announcement-summary">YouTube 影片（另開分頁）</span>
+                        </span>
+                        <span class="announcement-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
         </div>
-        <a class="lab-video" href="https://www.youtube.com/watch?v=hucy34TVka4" target="_blank" rel="noopener noreferrer" aria-label="觀看實驗室開箱影片（另開視窗）">
-            <img src="https://img.youtube.com/vi/hucy34TVka4/maxresdefault.jpg" alt="">
-            <span class="lab-video-play" aria-hidden="true">▶</span>
-        </a>
     </section>
     <!-- 報名專區 -->
     <section id="registration">
